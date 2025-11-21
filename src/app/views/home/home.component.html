@@ -10,6 +10,7 @@
     <table class="table" style="width: 100%">
       <thead>
         <tr class="center-align">
+          <th>IsActive</th>
           <th>Nome</th>
           <th>Preço</th>
           <th>Estoque</th>
@@ -25,6 +26,7 @@
           *ngFor="let Produto of produtos; let i = index"
           class="center-align"
         >
+          <td></td>
           <td>{{ Produto.nome }}</td>
           <td>R$: {{ Produto.preco }}</td>
           <td>{{ Produto.estoque }}</td>
@@ -40,17 +42,18 @@
           <td>
             <button
               (click)="deleteProduto(Produto.id)"
-              class="btn-table"
-              class="btn btn-sm btn-outline-danger"
+              class="btn btn-outline-danger"
+              title="Excluir produto"
             >
-              Excluir
+              🗑️
             </button>
+
             <button
-              class="btn-table tooltip-container"
-              [routerLink]="['/Editar-Produto', Produto.id]"
-              class="btn btn-sm btn-outline-primary"
+              [routerLink]="['Editar-Produto/', Produto.id]"
+              class="btn btn-outline-primary"
+              title="Editar produto"
             >
-              <span class="tooltiptext">Editar</span>
+              ✏️
             </button>
           </td>
         </tr>

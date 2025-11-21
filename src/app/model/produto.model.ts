@@ -8,6 +8,7 @@ export interface Produto {
   estoque: number;
   dataCriacao: string;
   dataAtualizacao: string;
+  IsActive: boolean;
 }
 
 export interface CreateProduct {

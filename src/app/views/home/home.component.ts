@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
 import { Produto } from '../../model/produto.model';
-import { ProdutoService } from '../../service/produto-service';
+import { ProdutoService } from '../../service/produto.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+//import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-home',
@@ -25,21 +25,23 @@ export class HomeComponent implements OnInit {
     categoria: '',
     dataCriacao: '',
     dataAtualizacao: '',
+    IsActive: false,
   };
   editingIndex: number | null = null;
   loading: boolean = false;
 
   constructor(
-    private produtoService: ProdutoService,
-    private toastr: ToastrService
-  ) {}
+    private produtoService: ProdutoService
+  )
+  {}
 
   ngOnInit(): void {
-    //   this.loadProduto();
+    this.loadProduto();
   }
 
   loadProduto(): void {
     this.loading = true;
+
     this.produtoService.getProduto().subscribe({
       next: (products) => {
         this.produtos = products;
@@ -47,19 +49,31 @@ export class HomeComponent implements OnInit {
       },
       error: (error) => {
         this.loading = false;
-        this.toastr.error('Error loading products:', error);
       },
     });
   }
 
   editProduto(index: string): void {
-    //  this.novoProduto = { ...this.Produto[index] };
-    //    this.editingIndex = index;
+   this.produtoService.getProdutoById(index).subscribe({
+     next: (products) => {
+       this.loadProduto();
+       this.loading = false;
+     },
+     error: (error) => {
+       this.loading = false;
+     },
+   });
   }
 
   deleteProduto(index: string): void {
-    this.produtoService.deleteProduto(index);
-    this.loadProduto();
-    this.toastr.error('Produto Excluido com Sucesso');
+    this.produtoService.deleteProduto(index).subscribe({
+      next: (products) => {
+        this.loadProduto();
+        this.loading = false;
+      },
+      error: (error) => {
+        this.loading = false;
+      },
+    });
   }
 }

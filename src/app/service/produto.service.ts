@@ -7,7 +7,7 @@ import { Produto, CreateProduct, UpdateProduct } from '../model/produto.model';
   providedIn: 'root',
 })
 export class ProdutoService {
-  private apiUrl = 'https://localhost:5001/api/produto';
+  private apiUrl = 'https://localhost:5001/api/Produtos';
 
   constructor(private http: HttpClient) {}
 
@@ -15,22 +15,24 @@ export class ProdutoService {
     return this.http.get<Produto[]>(this.apiUrl);
   }
 
-  addProduto(produto: CreateProduct): Observable<Produto> {
-    return this.http.post<Produto>(this.apiUrl, produto);
+  async addProduto(produto: CreateProduct){
+    const ret = await this.http.post<Produto>(this.apiUrl, produto);
+    return ret.toPromise();
   }
 
   getProdutoById(id: string): Observable<Produto> {
     return this.http.get<Produto>(`${this.apiUrl}/${id}`);
   }
 
-  updateProduto(
+  async updateProduto(
     editingIndex: string,
     updatedProduto: UpdateProduct
-  ): Observable<Produto> {
-    return this.http.put<Produto>(
+  ){
+    const ret = await this.http.put<Produto>(
       `${this.apiUrl}/${editingIndex}`,
       updatedProduto
     );
+    return ret.toPromise();
   }
 
   deleteProduto(index: string): Observable<void> {

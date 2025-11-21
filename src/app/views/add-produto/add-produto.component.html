@@ -3,7 +3,7 @@
   <div class="title-crud">
     <h1>Adicionar Produtoe</h1>
   </div>
-      <div *ngIf="loading" class="text-center">
+  <div *ngIf="loading" class="text-center">
     <div class="spinner-border" role="status">
       <span class="visually-hidden">Carregando...</span>
     </div>
@@ -11,7 +11,7 @@
   <div class="container-after">
     <div class="cadastro">
       <div class="Cadastro-box">
-        <form (ngSubmit)="addProdutoe()">
+        <form (ngSubmit)="addProduto()">
           <div class="Cadastro-box">
             <label for="name">Nome:</label>
             <input

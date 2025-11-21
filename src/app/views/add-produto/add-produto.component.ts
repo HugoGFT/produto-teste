@@ -3,9 +3,8 @@ import { HeaderComponent } from '../../components/header/header.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Produto, CreateProduct } from '../../model/produto.model';
-import { ProdutoService } from '../../service/produto-service';
+import { ProdutoService } from '../../service/produto.service';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-produto',
@@ -28,11 +27,9 @@ export class AddProdutoComponent implements OnInit {
   constructor(
     private produtoService: ProdutoService,
     private router: Router,
-    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
-    // this.loadProdutos();
     this.NovoProduto = {
       nome: '',
       descricao: '',
@@ -43,18 +40,12 @@ export class AddProdutoComponent implements OnInit {
   }
 
   loadProdutos(): void {
-    //  this.produtos =  this.produtoService.getProduto();
   }
 
-  addProdutoe(): void {
-    this.produtoService.addProduto(this.NovoProduto);
-
-    this.toastr.success('Produtoe Criado com Sucesso');
+  async addProduto(): Promise<void> {
+    const ret = await this.produtoService.addProduto(this.NovoProduto);
     this.router.navigate(['/']).then((navigated) => {
       if (!navigated) {
-        this.toastr.error(
-          'Não foi possivel criar um novo produtoe, tente novamente mais tarde'
-        );
       }
     });
   }

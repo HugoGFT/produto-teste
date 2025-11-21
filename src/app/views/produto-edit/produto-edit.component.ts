@@ -3,9 +3,8 @@ import { HeaderComponent } from '../../components/header/header.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Produto, UpdateProduct } from '../../model/produto.model';
-import { ProdutoService } from '../../service/produto-service';
+import { ProdutoService } from '../../service/produto.service';
 import { ActivatedRoute, GuardsCheckEnd, Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-produto-edit',
@@ -23,14 +22,13 @@ export class ProdutoEditComponent implements OnInit {
     preco: 0,
     estoque: 0,
   };
-  produtoId: string= '';
+  produtoId: string = '';
   loading: boolean = false;
 
   constructor(
     private produtoService: ProdutoService,
     private route: ActivatedRoute,
     private router: Router,
-    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -41,18 +39,20 @@ export class ProdutoEditComponent implements OnInit {
   }
 
   loadProduto(id: string): void {
-    //this.editProduto = this.produtoService.getProdutoById(id)!;
+    this.produtoService.getProdutoById(id).subscribe({
+      next: (products) => {
+        this.editProduto = products;
+        this.loading = false;
+      },
+      error: (error) => {
+        this.loading = false;
+      },
+    });
   }
 
-  updateProduto(): void {
-    this.produtoService.updateProduto(this.produtoId, this.editProduto);
-    this.toastr.success('Produtoe atualizado com sucesso');
+  async updateProduto() {
+    await this.produtoService.updateProduto(this.produtoId, this.editProduto);
     this.router.navigate(['/']).then((navigated) => {
-      if (!navigated) {
-        this.toastr.error(
-          'Não foi possivel criar um novo produtoe, tente novamente mais tarde'
-        );
-      }
     });
   }
 }
